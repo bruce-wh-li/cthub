@@ -6,7 +6,7 @@ on:
       target_api_spec:
         description: 'URL or local path to OpenAPI/Swagger definition'
         required: true
-        default: 'https://registry.developer.gov.bc.ca/api/v1/openapi.json'
+        default: 'https://tdih-cdit.tc.canada.ca/api/v1/openapi.json'
       api_format:
         description: 'API specification format (openapi, soap, graphql)'
         required: true

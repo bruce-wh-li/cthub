@@ -1,0 +1,40 @@
+name: ZAP API Scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_api_spec:
+        description: 'URL or local path to OpenAPI/Swagger definition'
+        required: true
+        default: 'https://registry.developer.gov.bc.ca/api/v1/openapi.json'
+      api_format:
+        description: 'API specification format (openapi, soap, graphql)'
+        required: true
+        default: 'openapi'
+
+jobs:
+  zap_api_scan:
+    runs-on: ubuntu-latest
+    name: Run OWASP ZAP API Scan
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: ZAP API Scan
+        uses: zaproxy/action-api-scan@v0.10.0
+        with:
+          target: ${{ github.event.inputs.target_api_spec }}
+          format: ${{ github.event.inputs.api_format }}
+          allow_issue_writing: false
+          artifact_name: 'zap-api-report'
+          cmd_options: '-a'
+
+      - name: Upload ZAP Report Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-api-reports
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md

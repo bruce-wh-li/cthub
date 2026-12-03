@@ -6,7 +6,7 @@ on:
       target_url:
         description: 'Target URL to scan'
         required: true
-        default: 'https://registry.developer.gov.bc.ca/'
+        default: 'https://tdih-cdit.tc.canada.ca/'
 
 jobs:
   zap_full_scan:
